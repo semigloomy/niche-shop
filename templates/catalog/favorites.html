@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wishlist{% endblock %}
+{% block content %}
+
+<div class="wishlist-page-container">
+    <h1 class="wishlist-title">WISHLIST</h1>
+    
+    <div class="wishlist-grid">
+        {% for product in products %}
+            <div class="wishlist-card">
+                <div class="wishlist-image-wrapper">
+                    <a href="{{ product.get_absolute_url }}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'img/image1.png' %}" alt="{{ product.name }}">
+                        {% endif %}
+                    </a>
+                    
+                    <form method="post" action="{% url 'catalog:toggle_favorite' product.id %}" class="trash-form">
+                        {% csrf_token %}
+                        <button type="submit" class="trash-btn" aria-label="Удалить из избранного">
+                            <img src="{% static 'img/trash.png' %}" alt="Удалить">
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="wishlist-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="price">${{ product.price }}</p>
+                    
+                    <form method="post" action="{% url 'catalog:add_to_cart' product.id %}" class="wishlist-add-form">
+                        {% csrf_token %}
+                        <button type="submit" class="wishlist-add-btn">Add to Bag</button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-favorites">
+                <p>Your wishlist is empty.</p>
+                <a href="{% url 'catalog:index' %}" class="btn">Continue Shopping</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

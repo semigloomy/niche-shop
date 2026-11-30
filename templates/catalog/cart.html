@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shopping Bag{% endblock %}
+{% block content %}
+
+<div class="cart-page-container">
+    <h1 class="cart-title">SHOPPING BAG</h1>
+
+    {% if items %}
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in items %}
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    <a href="{{ item.product.get_absolute_url }}">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% else %}
+                            <img src="{% static 'img/image1.png' %}" alt="{{ item.product.name }}">
+                        {% endif %}
+                    </a>
+                </div>
+                
+                <div class="cart-item-info">
+                    <h3>{{ item.product.name }}</h3>
+                    <p class="price">${{ item.product.price }}</p>
+                    <form method="post" action="{% url 'catalog:remove_from_cart' item.product.id %}" class="remove-form">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn">Remove</button>
+                    </form>
+                </div>
+
+                <div class="cart-item-qty">
+                    <form method="post" action="{% url 'catalog:update_cart' item.product.id %}">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" onchange="this.form.submit()">
+                    </form>
+                </div>
+
+                <div class="cart-item-subtotal">
+                    <p>${{ item.subtotal }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <h2>ORDER SUMMARY</h2>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>${{ total }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+            
+            <div class="summary-total">
+                <span>Total</span>
+                <span>${{ total }}</span>
+            </div>
+            
+            <button type="button" class="checkout-btn">Checkout</button>
+            
+            <a href="{% url 'catalog:index' %}" class="continue-shopping">Continue Shopping</a>
+        </div>
+    </div>
+    {% else %}
+    
+    <div class="empty-cart">
+        <p>Your bag is empty.</p>
+        <a href="{% url 'catalog:index' %}" class="btn">Continue Shopping</a>
+    </div>
+    
+    {% endif %}
+</div>
+
+{% endblock %}

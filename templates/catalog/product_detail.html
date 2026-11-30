@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+
+<div class="product-page-container">
+    <nav class="breadcrumbs">
+        <a href="{% url 'catalog:index' %}">Home</a> / <span>{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+        <div class="product-gallery">
+            <div class="gallery-thumbnails">
+                <button class="thumb-arrow up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="thumb-list">
+                    <img src="{% static 'img/image1.png' %}" alt="thumb" class="thumb active">
+                    <img src="{% static 'img/image2.png' %}" alt="thumb" class="thumb">
+                    <img src="{% static 'img/image3.png' %}" alt="thumb" class="thumb">
+                    <img src="{% static 'img/image4.png' %}" alt="thumb" class="thumb">
+                    <img src="{% static 'img/image5.png' %}" alt="thumb" class="thumb">
+                </div>
+                <button class="thumb-arrow down">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+            </div>
+            
+            <div class="main-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" id="main-product-image">
+                {% else %}
+                    <img src="{% static 'img/image3.png' %}" alt="{{ product.name }}" id="main-product-image">
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="product-details">
+            <div class="product-header">
+                <h1 class="product-title">{{ product.name }}</h1>
+                <form method="post" action="{% url 'catalog:toggle_favorite' product.id %}" class="favorite-form-detail">
+                    {% csrf_token %}
+                    <button type="submit" class="favorite-btn-detail {% if product.id in favorites %}active{% endif %}" aria-label="В избранное">
+                        {% if product.id in favorites %}
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        {% else %}
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+            
+            <p class="product-price">${{ product.price }}</p>
+
+            <div class="selector-group">
+                <p class="selector-label">Color: <span id="selected-color-text">BLACK</span></p>
+                <div class="color-options">
+                    <button class="color-box active" style="background: #222;" data-color="BLACK"></button>
+                    <button class="color-box" style="background: #555;" data-color="GREY"></button>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <p class="selector-label">Size: <span id="selected-size-text" style="color: #999;">please select</span></p>
+                <div class="size-options">
+                    <button class="size-btn" data-size="S">S</button>
+                    <button class="size-btn" data-size="M">M</button>
+                    <button class="size-btn" data-size="L">L</button>
+                    <button class="size-btn" data-size="XL">XL</button>
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'catalog:add_to_cart' product.id %}" class="add-to-cart-form">
+                {% csrf_token %}
+                <button type="submit" class="add-to-bag-btn">Add to Bag</button>
+            </form>
+            
+            {% if product.description %}
+            <div class="product-description">
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const colorBoxes = document.querySelectorAll('.color-box');
+    const colorText = document.getElementById('selected-color-text');
+    colorBoxes.forEach(box => {
+        box.addEventListener('click', () => {
+            colorBoxes.forEach(b => b.classList.remove('active'));
+            box.classList.add('active');
+            colorText.textContent = box.dataset.color;
+        });
+    });
+
+    const sizeBtns = document.querySelectorAll('.size-btn');
+    const sizeText = document.getElementById('selected-size-text');
+    sizeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sizeBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            sizeText.textContent = btn.dataset.size;
+            sizeText.style.color = '#1a1a1a';
+        });
+    });
+
+    const thumbList = document.querySelector('.thumb-list');
+    const upBtn = document.querySelector('.thumb-arrow.up');
+    const downBtn = document.querySelector('.thumb-arrow.down');
+    
+    if(upBtn && downBtn) {
+        upBtn.addEventListener('click', () => thumbList.scrollBy({ top: -120, behavior: 'smooth' }));
+        downBtn.addEventListener('click', () => thumbList.scrollBy({ top: 120, behavior: 'smooth' }));
+    }
+
+    const mainImage = document.getElementById('main-product-image');
+    const thumbs = document.querySelectorAll('.thumb');
+    thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+            mainImage.src = thumb.src;
+        });
+    });
+});
+</script>
+
+{% endblock %}

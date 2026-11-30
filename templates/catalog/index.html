@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Niche{% endblock %}
+{% block content %}
+
+{% if not category %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">NICHE GIFTING</h1>
+        <a href="#" class="hero-link">Shop Now</a>
+    </div>
+    <img src="{% static 'img/Main-image.png' %}" alt="" class="hero-image">
+</section>
+{% endif %}
+
+<section class="product-section">
+    {% if category %}
+        <div class="container">
+            <h1 class="page-title">{{ category.name }}</h1>
+            <div class="categories">
+                <a href="{% url 'catalog:index' %}">Все</a>
+                {% for c in categories %}
+                    <a href="{{ c.get_absolute_url }}" class="{% if category.id == c.id %}active{% endif %}">{{ c.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="product-grid">
+        {% for product in products|slice:":5" %}
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <a href="{{ product.get_absolute_url }}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'img/image1.png' %}" alt="{{ product.name }}">
+                        {% endif %}
+                    </a>
+                    
+                    <form method="post" action="{% url 'catalog:toggle_favorite' product.id %}" class="favorite-form">
+                        {% csrf_token %}
+                        <button type="submit" class="favorite-btn {% if product.id in favorites %}active{% endif %}" aria-label="В избранное">
+                            {% if product.id in favorites %}
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            {% else %}
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            {% endif %}
+                        </button>
+                    </form>
+
+                    <a href="{{ product.get_absolute_url }}" class="quick-view">Quick View</a>
+                </div>
+                
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="price">${{ product.price }}</p>
+                </div>
+            </div>
+        {% empty %}
+            {% for i in "12345" %}
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <a href="#">
+                        <img src="{% static 'img/image' %}{{ i }}.png" alt="Товар">
+                    </a>
+                    <div class="favorite-form">
+                        <button type="button" class="favorite-btn">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </button>
+                    </div>
+                    <a href="#" class="quick-view">Quick View</a>
+                </div>
+                <div class="product-info">
+                    <h3>CHARM FRAME PURSE</h3>
+                    <p class="price">$68</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</section>
+<section class="categories-banner">
+    <a href="{% url 'catalog:index' %}" class="category-banner">
+        <img src="{% static 'img/womens-catalog.png' %}" alt="WOMENS">
+        <div class="banner-overlay">
+            <span class="banner-title">WOMENS</span>
+        </div>
+    </a>
+    
+    <a href="{% url 'catalog:index' %}" class="category-banner">
+        <img src="{% static 'img/mens-catalog.png' %}" alt="MENS">
+        <div class="banner-overlay">
+            <span class="banner-title">MENS</span>
+        </div>
+    </a>
+</section>
+
+{% endblock %}

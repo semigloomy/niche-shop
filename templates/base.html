@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Niche{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+<header class="header">
+    <div class="header-side header-left">
+        <button class="icon-btn" type="button">
+            <img src="{% static 'img/burger-icon.png' %}" alt="Меню">
+        </button>
+        <button class="icon-btn" type="button">
+            <img src="{% static 'img/loupe-icon.png' %}" alt="Поиск">
+        </button>
+    </div>
+
+    <a href="{% url 'catalog:index' %}" class="logo">
+        <img src="{% static 'img/logo-image.png' %}" alt="Niche">
+    </a>
+
+        <div class="header-side header-right">
+        {% if user.is_authenticated %}
+            <a href="{% url 'catalog:logout' %}" class="icon-btn" aria-label="Выйти" title="Выйти ({{ user.first_name }})">
+                <img src="{% static 'img/profile-icon.png' %}" alt="Выйти">
+            </a>
+        {% else %}
+            <a href="{% url 'catalog:login' %}" class="icon-btn" aria-label="Профиль">
+                <img src="{% static 'img/profile-icon.png' %}" alt="Профиль">
+            </a>
+        {% endif %}
+        <a href="{% url 'catalog:favorites' %}" class="icon-btn" aria-label="Избранное">
+            <img src="{% static 'img/wishlist-icon.png' %}" alt="Избранное">
+        </a>
+        <a href="{% url 'catalog:cart' %}" class="icon-btn" aria-label="Корзина">
+            <img src="{% static 'img/bag-icon.png' %}" alt="Корзина">
+        </a>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+    <div class="footer-features">
+        <div class="feature-item">
+            <img src="{% static 'img/planet-icon.png' %}" alt="Worldwide Shipping">
+            <span>WORLDWIDE SHIPPING</span>
+        </div>
+        <div class="feature-item">
+            <img src="{% static 'img/secure-icon.png' %}" alt="Safe & Secure Payments">
+            <span>SAFE & SECURE PAYMENTS</span>
+        </div>
+        <div class="feature-item">
+            <img src="{% static 'img/needle-icon.png' %}" alt="Make It Last">
+            <span>MAKE IT LAST</span>
+        </div>
+    </div>
+
+    <div class="footer-main">
+        <div class="footer-newsletter">
+            <h3>SUBSCRIBE TO OUR NEWSLETTER</h3>
+            <form action="#" method="POST">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" aria-label="Subscribe">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+        </div>
+        
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>OTHER</h4>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+            </div>
+            <div class="footer-col">
+                <h4>OTHER</h4>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+            </div>
+            <div class="footer-col">
+                <h4>OTHER</h4>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+            </div>
+            <div class="footer-col">
+                <h4>OTHER</h4>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+                <a href="#">Other bullshit</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 NICHE</p>
+    </div>
+</footer>
+</body>
+</html>

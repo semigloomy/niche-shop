@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign In{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-tabs">
+        <a href="{% url 'catalog:login' %}" class="active">Sing In</a>
+        <a href="{% url 'catalog:register' %}">Create Account</a>
+    </div>
+    
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
+        
+        <div class="input-group">
+            <label>Email*</label>
+            <input type="email" name="email" required>
+        </div>
+        
+        <div class="input-group">
+            <label>Password*</label>
+            <input type="password" name="password" required>
+        </div>
+        
+        <label class="checkbox-label">
+            <input type="checkbox" name="remember_me"> Remember me
+        </label>
+        
+        <button type="submit" class="auth-submit-btn">Sign In</button>
+    </form>
+</div>
+{% endblock %}
